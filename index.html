@@ -97,7 +97,8 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 
 /* STATS */
 .stats{position:relative;height:100vh;min-height:700px;overflow:hidden;background:#fff}
-.tree-wrap{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:-2%;width:min(340px,58vw)}
+.tree-wrap{position:absolute;z-index:2;left:0;right:0;bottom:-6px;height:clamp(220px,38vh,420px);pointer-events:none}
+#tree{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .stats-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 16px}
 .cards{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(900px,100%)}
 .card{height:150px;padding:18px 22px;border-radius:22px;background:var(--sand);display:flex;flex-direction:column;justify-content:space-between}
@@ -277,31 +278,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .outdoor .o2{background:#faf7f2}
 .outdoor .o2 h3{font-size:22px;font-weight:500;letter-spacing:-.03em;margin-bottom:16px}
 
-/* PLAN */
-.plan-grid{position:relative;z-index:2;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
-.legend{position:relative}
-.legend ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:26px}
-.legend li{display:flex;gap:10px;align-items:baseline;padding:8px 6px;border-radius:10px;font-size:13px;cursor:pointer;transition:background .3s,color .3s}
-.legend li b{font-size:11px;font-weight:600;color:var(--saffron);font-variant-numeric:tabular-nums;min-width:18px}
-.legend li:hover,.legend li.on{background:var(--pill)}
-.plan{position:relative;justify-self:center;width:min(100%,calc(84vh * 1800 / 2183));border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(60,40,20,.08);overflow:hidden}
-.plan img{width:100%;height:auto;transition:filter .5s}
-.plan.focus img{filter:saturate(.5) brightness(1.04)}
-.mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--saffron);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 4px 10px rgba(0,0,0,.25);transform:scale(0);transition:transform .5s var(--ease) var(--d,0s),opacity .4s,background .3s}
-.plan.in .mk{transform:scale(1)}
-.mk::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--saffron);opacity:0}
-.plan.focus .mk{opacity:.25}
-.plan.in .mk.on{opacity:1;transform:scale(1.5);transition-delay:0s;background:var(--maroon);z-index:3}
-.plan .mk.on::after{animation:ping 1.4s ease-out infinite}
-@keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
-.tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 22px));padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
-.tip.on{opacity:1}
-.plan-tools{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
-.plan-badge{position:absolute;left:7%;top:7%;z-index:2;pointer-events:none}
-.plan-badge b{display:block;font-size:clamp(56px,7vw,110px);font-weight:600;letter-spacing:-.06em;line-height:.85;color:var(--saffron)}
-.plan-badge span{display:block;margin-top:10px;font-size:13px;font-weight:500;color:var(--ink-2);max-width:18ch;line-height:1.4}
-.disclaim{font-size:11px;color:var(--mute);margin-top:14px;max-width:52ch}
-
 /* VOICES */
 .voices{background:var(--saffron);color:#2a1206}
 .voices .pill{background:rgba(255,255,255,.85)}
@@ -427,26 +403,25 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   .card{height:120px}
   .logos{flex-wrap:wrap;justify-content:center;gap:14px 26px}
   .logos span{font-size:17px}
-  .stats{height:auto;min-height:100vh;padding:110px 0 300px}
-  .tree-wrap{bottom:0}
+  .stats{height:auto;min-height:100vh;padding:110px 0 270px}
+  .tree-wrap{bottom:-4px;height:260px}
   .band{display:none}
   .os{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
   .os1{grid-column:span 2;grid-row:span 1}
   .os2,.os3,.os4,.os5{grid-column:span 1;grid-row:span 1}
   .tour-grid{grid-template-columns:1fr}
   .tour-vid{height:auto;width:min(100%,calc(84svh * 9 / 16));margin:0 auto}
-  .hygge-grid,.home-stage,.plan-grid,.loc-grid,.makers-grid,.outdoor{grid-template-columns:1fr}
+  .hygge-grid,.home-stage,.loc-grid,.makers-grid,.outdoor{grid-template-columns:1fr}
   .up-view{height:auto;aspect-ratio:1}
   .hygge-frame{aspect-ratio:4/4.4}
-  .ways-pin{height:100svh;min-height:560px;padding:76px 0 26px;gap:20px}
+  .ways-pin{height:auto;min-height:0;padding:84px 0 40px;gap:20px}
   .ways-head{flex-direction:column;align-items:flex-start;gap:0}
   .ways-head .lede{display:none}
-  .ways-track{gap:12px}
+  .ways-track{gap:12px;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 4vw;-webkit-overflow-scrolling:touch;scrollbar-width:none;will-change:auto;transform:none!important}
+  .ways-track::-webkit-scrollbar{display:none}
+  .way{scroll-snap-align:start}
   .way{flex-basis:80vw;height:min(60svh,500px)}
   .way-body{min-height:0;padding:16px 18px 18px}
-  .legend{position:relative;top:auto;order:2}
-  .legend ol{grid-template-columns:1fr 1fr}
-  .plan{width:min(100%,calc(80svh * 1800 / 2183))}
   .home-media{min-height:62vw}
   .mk-card{min-height:0}
 }
@@ -490,7 +465,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   .club-card{position:relative;right:auto;bottom:auto;width:auto;margin:-80px 12px 0;}
   .club-hero{overflow:visible;height:auto}
   .club-hero img{height:56vh;border-radius:24px}
-  .legend ol{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.drift-a,.drift-b,.petal{animation:none!important}}
 </style>
@@ -501,7 +475,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 <nav class="nav" id="nav" aria-label="Primary">
   <a class="brand" href="#hero" aria-label="Saffron Skies by GRC, home"><img src="assets/brand/saffron-skies-logo.png" alt="Saffron Skies by GRC"></a>
   <div class="nav-links">
-    <a href="#ways">Living</a><a href="#homes">Homes</a><a href="#club">Amenities</a><a href="#plan">Master plan</a><a href="#location">Location</a>
+    <a href="#ways">Living</a><a href="#homes">Homes</a><a href="#club">Amenities</a><a href="#location">Location</a>
   </div>
   <a class="btn" href="#cta">Book a visit</a>
 </nav>
@@ -556,7 +530,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   <!-- STATS -->
   <section class="stats" id="stats">
     <div class="sq-field" data-count="22"></div>
-    <div class="tree-wrap"><img id="tree" src="assets/petalyx/tree.webp" alt=""></div>
+    <div class="tree-wrap"><img id="tree" src="assets/petalyx/treeline.webp" alt="" width="2400" height="800"></div>
     <div class="stats-inner">
       <span class="pill reveal"><i></i>Only 81 families, just like old times</span>
       <h2 class="h2 center split" style="margin-bottom:18px">A low-rise community,<br>home to just 81 <em>families.</em></h2>
@@ -633,8 +607,8 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       <div class="home-media">
         <span class="pill tag" id="homeTag">Luxury row villas</span>
         <span class="pill hot tag-r"><i></i>Ready to move in</span>
-        <img class="on" src="assets/photos/facade.jpg" alt="Row of brick-faced homes with planted balconies" loading="lazy">
-        <img src="assets/renders/ext-cam8-villament.jpg" alt="Villament block with terraces and gardens" loading="lazy">
+        <img class="on" src="assets/photos/walk.jpg" alt="Landscaped walkway between the villas" loading="lazy">
+        <img src="assets/photos/villaments.jpg" alt="The villament block, photographed on site" loading="lazy">
       </div>
       <div class="home-info">
         <div class="home-panel on">
@@ -732,27 +706,31 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       </div>
     </div>
     <div class="strip" id="strip">
-      <figure class="shot" data-c="ext"><img src="assets/photos/facade.jpg" alt="Brick-faced homes with planted balconies" loading="lazy"><figcaption><span>Brick and greenery</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-living.jpg" alt="Model villa living room" loading="lazy"><figcaption><span>Living</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/night.jpg" alt="Homes lit up at night" loading="lazy"><figcaption><span>After dark</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-dining.jpg" alt="Model villa dining against brick" loading="lazy"><figcaption><span>Dining</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/lawn.jpg" alt="Terraced lawn with stepped seating" loading="lazy"><figcaption><span>Terraced lawn</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-double-height.jpg" alt="Double-height living room" loading="lazy"><figcaption><span>Double-height living</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/banners.jpg" alt="Community living banners by a lawn" loading="lazy"><figcaption><span>Community lawn</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-master.jpg" alt="Master bedroom with four-poster bed" loading="lazy"><figcaption><span>Master suite</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/garden.jpg" alt="Curved garden court" loading="lazy"><figcaption><span>Garden court</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-stairs.jpg" alt="Staircase with a Buddha niche" loading="lazy"><figcaption><span>Staircase</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/walk.jpg" alt="Landscaped walkway" loading="lazy"><figcaption><span>Landscaped walkway</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-bedroom.jpg" alt="Model villa bedroom" loading="lazy"><figcaption><span>Bedroom</span></figcaption></figure>
-      <figure class="shot sq" data-c="ext"><img src="assets/photos/path-tall.jpg" alt="Stepping-stone path between homes" loading="lazy"><figcaption><span>Garden path</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/court.jpg" alt="Planted walkway between homes" loading="lazy"><figcaption><span>Planted walkway</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-wardrobes.jpg" alt="Teak-finish wardrobes" loading="lazy"><figcaption><span>Wardrobes</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/block.jpg" alt="Row of brick and grey homes" loading="lazy"><figcaption><span>The homes</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-study.jpg" alt="Study corner" loading="lazy"><figcaption><span>Study corner</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/lane.jpg" alt="Paved lane with planting" loading="lazy"><figcaption><span>Paved lane</span></figcaption></figure>
-      <figure class="shot" data-c="ext"><img src="assets/photos/green.jpg" alt="Homes behind tropical planting" loading="lazy"><figcaption><span>Tropical planting</span></figcaption></figure>
-      <figure class="shot sq" data-c="model"><img src="assets/photos/int-buddha.jpg" alt="Buddha niche" loading="lazy"><figcaption><span>Buddha niche</span></figcaption></figure>
       <figure class="shot" data-c="ext"><img src="assets/photos/gate.jpg" alt="Main entrance gate" loading="lazy"><figcaption><span>Main gate</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/villa-garden.jpg" alt="A villa and its landscaped garden at sunset" loading="lazy"><figcaption><span>Villa garden at sunset</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/walk.jpg" alt="Landscaped walkway" loading="lazy"><figcaption><span>Landscaped walkway</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/lawn.jpg" alt="Terraced lawn with stepped seating" loading="lazy"><figcaption><span>Terraced lawn</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/garden.jpg" alt="Curved garden court" loading="lazy"><figcaption><span>Garden court</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/court.jpg" alt="Planted walkway between homes" loading="lazy"><figcaption><span>Planted walkway</span></figcaption></figure>
+      <figure class="shot sq" data-c="ext"><img src="assets/photos/path-tall.jpg" alt="Stepping-stone path between homes" loading="lazy"><figcaption><span>Garden path</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/green.jpg" alt="Homes behind tropical planting" loading="lazy"><figcaption><span>Tropical planting</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/sunset-garden.jpg" alt="Bamboo and planted terraces at sunset" loading="lazy"><figcaption><span>Planted terraces</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/banners.jpg" alt="Community living banners by a lawn" loading="lazy"><figcaption><span>Community lawn</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/planted-balconies.jpg" alt="Planters on a villa’s balconies" loading="lazy"><figcaption><span>Planted balconies</span></figcaption></figure>
+      <figure class="shot sq" data-c="ext"><img src="assets/photos/villaments.jpg" alt="The villament block" loading="lazy"><figcaption><span>Villaments</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/facade.jpg" alt="Brick-faced homes with planted balconies" loading="lazy"><figcaption><span>Brick and greenery</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/lane.jpg" alt="Paved lane with planting" loading="lazy"><figcaption><span>Paved lane</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/block.jpg" alt="Row of brick and grey homes" loading="lazy"><figcaption><span>The homes</span></figcaption></figure>
+      <figure class="shot" data-c="ext"><img src="assets/photos/night.jpg" alt="Homes lit up at night" loading="lazy"><figcaption><span>After dark</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-living.jpg" alt="Model villa living room" loading="lazy"><figcaption><span>Living</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-double-height.jpg" alt="Double-height living room" loading="lazy"><figcaption><span>Double-height living</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-dining.jpg" alt="Model villa dining against brick" loading="lazy"><figcaption><span>Dining</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-master.jpg" alt="Master bedroom with four-poster bed" loading="lazy"><figcaption><span>Master suite</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-stairs.jpg" alt="Staircase with a Buddha niche" loading="lazy"><figcaption><span>Staircase</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-bedroom.jpg" alt="Model villa bedroom" loading="lazy"><figcaption><span>Bedroom</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-wardrobes.jpg" alt="Teak-finish wardrobes" loading="lazy"><figcaption><span>Wardrobes</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-study.jpg" alt="Study corner" loading="lazy"><figcaption><span>Study corner</span></figcaption></figure>
+      <figure class="shot sq" data-c="model"><img src="assets/photos/int-buddha.jpg" alt="Buddha niche" loading="lazy"><figcaption><span>Buddha niche</span></figcaption></figure>
     </div>
     <div class="gal-progress"><i id="galBar"></i></div>
   </section>
@@ -815,13 +793,13 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       <h2 class="h2 split">Three storeys of club,<br>3.9 acres of <em>play.</em></h2>
     </div>
     <div class="club-hero" id="clubHero">
-      <img src="assets/renders/ext-cam2-entry.jpg" alt="The clubhouse at the entrance, artist’s impression" loading="lazy"><span class="ai" style="right:auto;left:14px">Artist’s impression</span>
+      <img src="assets/photos/lawn.jpg" alt="Terraced lawn with stepped seating, photographed on site" loading="lazy">
       <span class="glass" style="left:6%;top:12%"></span><span class="glass" style="left:11%;top:22%"></span><span class="glass" style="left:6%;top:32%"></span>
       <div class="club-card">
         <span class="pill"><i></i>The clubhouse</span>
-        <h3>Spa, pool, café and more.</h3>
+        <h3>Pool, gym, café and more.</h3>
         <div class="tags">
-          <span>Swimming pool</span><span>Kids’ pool</span><span>Gym</span><span>Salon &amp; spa</span><span>Badminton court</span><span>Table tennis</span><span>Billiards</span><span>Indoor games</span><span>Celebration &amp; dining room</span><span>Multipurpose hall</span><span>Grocery store &amp; café</span>
+          <span>Swimming pool</span><span>Kids’ pool</span><span>Gym</span><span>Badminton court</span><span>Table tennis</span><span>Billiards</span><span>Indoor games</span><span>Celebration &amp; dining room</span><span>Multipurpose hall</span><span>Grocery store &amp; café</span>
         </div>
       </div>
     </div>
@@ -832,25 +810,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
         <div class="tags">
           <span>Jogging track</span><span>Party lawn</span><span>Amphitheatre with stage</span><span>Water feature court</span><span>Outdoor gym</span><span>Tot lot</span><span>Basketball court</span><span>Forest walkway</span><span>Garden pergola</span><span>Flowering tree courts</span><span>Reading nooks</span><span>Fruit tree plantation</span><span>Podium yoga lawn</span><span>Buddha court</span><span>Hugging pillar</span><span>Temple</span><span>Bistros</span><span>Visitor parking</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MASTER PLAN -->
-  <section class="sec" id="plan">
-    <div class="sq-field" data-count="16"></div>
-    <div class="plan-grid">
-      <div class="legend">
-        <span class="pill reveal"><i></i>Master plan</span>
-        <h2 class="h2 split" style="margin-top:16px">Walk the plan.<br>Tap a <em>place.</em></h2>
-        <ol id="legend"></ol>
-        <div class="plan-tools"><button class="btn ghost" id="planZoom">View full plan</button><a class="btn ghost" href="assets/renders/masterplan.jpg" download>Download</a></div>
-        <p class="disclaim">Amenities shown are for representation purposes only and a few are included in the common area.</p>
-      </div>
-      <div class="plan" id="planBox">
-        <img src="assets/renders/masterplan.jpg" alt="GRC Saffron Skies master plan" loading="lazy" width="1800" height="2183">
-        <div class="plan-badge"><b>3.9</b><span>acres · 81 homes · 32 places to pause, play and gather</span></div>
-        <div class="tip" id="tip"></div>
       </div>
     </div>
   </section>
@@ -936,7 +895,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   <!-- CTA -->
   <section class="cta" id="cta">
     <div class="sq-field" data-count="16"></div>
-    <div class="cta-img"><img id="ctaImg" alt="Finished brick homes at Saffron Skies" src="assets/photos/block.jpg" loading="lazy"></div>
+    <div class="cta-img"><img id="ctaImg" alt="A villa and its landscaped garden at sunset" src="assets/photos/villa-garden.jpg" loading="lazy"></div>
     <div class="cloud cta-cloud-l"><img class="drift-a" src="assets/petalyx/cloud-a.webp" alt=""></div>
     <div class="cloud cta-cloud-r"><img class="drift-b" src="assets/petalyx/cloud-b.webp" alt=""></div>
     <div class="petals" id="petals"></div>
@@ -963,7 +922,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       <div class="f-col"><h4>Talk to us</h4><a href="tel:+918884471111">+91 888 447 1111</a><a href="tel:+917090326326">+91 7090 326 326</a><a href="mailto:sales@grcinfra.com">sales@grcinfra.com</a><a href="https://www.grcinfra.com/projects/saffronskies/" target="_blank" rel="noopener">grcinfra.com</a></div>
     </div>
     <div class="f-bot">
-      <div class="f-legal">RERA No. PRM/KA/RERA/1251/310/PR/220623/006016 · BDA approved · Exterior photographs were taken on site in September 2026 and colour graded, with skies enhanced. Interiors show the furnished model villa; furniture and decor are for display. Images marked as artist’s impressions are for representation only. Specifications and areas are indicative and subject to change.<br>© 2026 GRC Group Builders &amp; Developers</div>
+      <div class="f-legal">RERA No. PRM/KA/RERA/1251/310/PR/220623/006016 · BDA approved · Exterior photographs and film were taken on site and colour graded; some skies are enhanced. Interiors show the furnished model villa; furniture and decor are for display. Images marked as artist’s impressions are for representation only. Specifications and areas are indicative and subject to change.<br>© 2026 GRC Group Builders &amp; Developers</div>
       <img src="assets/brand/grc-group-logo-maroon.png" alt="GRC Group">
     </div>
   </footer>
@@ -1055,7 +1014,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   });
 
   /* HOMES switch */
-  var hBtns=$$('#switch button'), knob=$('#knob'), hImgs=$$('.home-media img'), hPanels=$$('.home-panel'), tags=['Luxury row villas','Villaments, artist’s impression'];
+  var hBtns=$$('#switch button'), knob=$('#knob'), hImgs=$$('.home-media img'), hPanels=$$('.home-panel'), tags=['Luxury row villas','Villaments'];
   function setKnob(b){ knob.style.width=b.offsetWidth+'px'; knob.style.transform='translateX('+(b.offsetLeft-4)+'px)'; }
   hBtns.forEach(function(b,i){
     b.addEventListener('click',function(){
@@ -1092,7 +1051,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   $('#lbN').onclick=function(){ lbI=(lbI+1)%lbList.length; lbShow(); };
   addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') lbClose(); if($('video[controls]',lbStage)||lbList.length<2) return; if(e.key==='ArrowLeft') $('#lbP').click(); if(e.key==='ArrowRight') $('#lbN').click(); });
   $$('[data-tour]').forEach(function(b){ b.addEventListener('click',filmOpen); });
-  $('#planZoom').addEventListener('click',function(){ lbOpen([{src:'assets/renders/masterplan.jpg',cap:'Master plan'}],0); });
 
   /* UNIT PLANS */
   (function(){
@@ -1174,37 +1132,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
     v.addEventListener('timeupdate',function(){ var a=-1; CH.forEach(function(c,i){ if(v.currentTime>=c[1]) a=i; }); bs.forEach(function(b,i){ b.classList.toggle('on',i===a); }); });
     ScrollTrigger.create({trigger:'#tour',start:'top bottom',end:'bottom top',onLeave:function(){ v.pause(); },onLeaveBack:function(){ v.pause(); }});
   })();
-
-  /* MASTER PLAN legend + markers */
-  var PL=[
-    ['01','Main entry & exit gate',84.2,13.7],['32','Visitor parking',66.2,9.9],['31','9m main driveway',86.1,41.4],['04','Jogging track',48.8,29.7],
-    ['07','Clubhouse with pool',74.8,22.2],['09','Club landscape & party lawn',73.3,14.4],['14','Party lawn / playground',59.3,19.9],['13','Amphitheatre with stage',65.3,26.2],
-    ['15','Water feature court',60.7,16.6],['16','Outdoor gym',57.2,13.2],['17','Kids’ play area / tot lot',59.5,11.5],['18','Basketball court',65.0,20.1],
-    ['19','Walkway amid dense landscape',51.8,19.1],['20','Garden pergola with seating',54.8,14.2],['29','Entry to temple',56.0,9.2],['30','Temple complex',54.0,11.2],
-    ['11','Bridge connection',72.1,30.0],['06','Villa gardens',69.4,42.1],['22','Terraced landscape',72.2,44.5],['10','Grass paver driveway',58.8,46.3],
-    ['24','Flowering tree court',60.8,59.7],['25','Reading nook',50.7,60.4],['26','Fruit tree plantation',45.5,71.4],['28','Tree court with seating',83.4,67.1],
-    ['27','Podium yoga lawn',7.6,89.2]
-  ];
-  var planBox=$('#planBox'), legend=$('#legend'), tip=$('#tip'), mks={};
-  PL.forEach(function(p){
-    var li=document.createElement('li'); li.setAttribute('data-k',p[0]); li.innerHTML='<b>'+p[0]+'</b><span></span>'; li.lastChild.textContent=p[1]; legend.appendChild(li);
-    var m=document.createElement('button'); m.className='mk'; m.textContent=p[0]; m.style.left=p[2]+'%'; m.style.top=p[3]+'%'; m.style.setProperty('--d',(PL.indexOf(p)*.03)+'s'); m.setAttribute('aria-label',p[1]); planBox.appendChild(m);
-    mks[p[0]]={m:m,li:li,p:p};
-  });
-  var pinned=null;
-  function focusK(k){
-    planBox.classList.toggle('focus',!!k);
-    Object.keys(mks).forEach(function(x){ mks[x].m.classList.toggle('on',x===k); mks[x].li.classList.toggle('on',x===k); });
-    if(k){ var p=mks[k].p; tip.textContent=p[1]; tip.style.left=p[2]+'%'; tip.style.top=p[3]+'%'; tip.classList.add('on'); } else tip.classList.remove('on');
-  }
-  Object.keys(mks).forEach(function(k){
-    var o=mks[k];
-    [o.m,o.li].forEach(function(el){
-      el.addEventListener('mouseenter',function(){ focusK(k); });
-      el.addEventListener('mouseleave',function(){ focusK(pinned); });
-      el.addEventListener('click',function(){ pinned=(pinned===k?null:k); focusK(pinned); if(el===o.li && innerWidth<=900) lenis.scrollTo(planBox,{offset:-80}); });
-    });
-  });
 
   /* LOCATION rings */
   (function(){
@@ -1294,9 +1221,17 @@ body.intro #app{transform:scale(.9);border-radius:28px}
     /* five ways: horizontal pinned scroll (all widths) */
     var track=$('#waysTrack');
     var dist=function(){ return Math.max(0,track.scrollWidth-innerWidth); };
-    gsap.to(track,{x:function(){ return -dist(); },ease:'none',scrollTrigger:{trigger:'#ways',start:'top top',end:function(){ return '+='+(dist()*(isMobile?1.4:1)); },pin:'.ways-pin',scrub:1,invalidateOnRefresh:true}});
-    gsap.to('#waysBar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#ways',start:'top top',end:function(){ return '+='+(dist()*(isMobile?1.4:1)); },scrub:true,invalidateOnRefresh:true}});
+    mm.add('(min-width:761px)',function(){
+    gsap.to(track,{x:function(){ return -dist(); },ease:'none',scrollTrigger:{trigger:'#ways',start:'top top',end:function(){ return '+='+(dist()*1); },pin:'.ways-pin',scrub:1,invalidateOnRefresh:true}});
+    gsap.to('#waysBar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#ways',start:'top top',end:function(){ return '+='+(dist()*1); },scrub:true,invalidateOnRefresh:true}});
     $$('.way').forEach(function(w,i){ gsap.from(w,{y:60,opacity:0,duration:1,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:'#ways',start:'top 60%'}}); });
+    });
+    mm.add('(max-width:760px)',function(){
+      var bar=$('#waysBar');
+      function wp(){ var m=track.scrollWidth-track.clientWidth; bar.style.transform='scaleX('+(m>0?Math.max(.08,track.scrollLeft/m):1)+')'; }
+      track.addEventListener('scroll',wp,{passive:true}); wp();
+      return function(){ track.removeEventListener('scroll',wp); bar.style.transform=''; };
+    });
 
     /* hygge: scroll-filled words, framed image opens */
     var fw=$$('#fill .w');
@@ -1327,11 +1262,6 @@ body.intro #app{transform:scale(.9);border-radius:28px}
     gsap.from('.club-card',{y:80,opacity:0,filter:'blur(10px)',duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#clubHero',start:'top 50%'}});
     gsap.from('.club-card .tags span, .o2 .tags span',{opacity:0,y:10,stagger:.025,duration:.5,scrollTrigger:{trigger:'.club-card',start:'top 85%'}});
 
-    /* plan */
-    gsap.from('#planBox',{scale:.94,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#planBox',start:'top 85%'}});
-    ScrollTrigger.create({trigger:'#planBox',start:'top 60%',once:true,onEnter:function(){ planBox.classList.add('in'); }});
-    gsap.from('#legend li',{opacity:0,x:-16,stagger:.02,duration:.5,scrollTrigger:{trigger:'#legend',start:'top 85%'}});
-
     /* location rings draw */
     $$('#rings .ring').forEach(function(c,i){ gsap.from(c,{attr:{r:0},opacity:0,duration:1.2,delay:i*.12,ease:'power3.out',scrollTrigger:{trigger:'#rings',start:'top 75%'}}); });
     gsap.from('#rings .dest',{opacity:0,scale:.5,transformOrigin:'50% 50%',stagger:.06,delay:.5,duration:.6,scrollTrigger:{trigger:'#rings',start:'top 75%'}});
@@ -1358,7 +1288,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   if(reduce){
     document.body.classList.remove('intro'); gsap.set('#app',{clearProps:'all'});
     var bd=$('.backdrop'); if(bd) bd.remove();
-    gsap.set('#fLogo',{clipPath:'none'}); planBox.classList.add('in');
+    gsap.set('#fLogo',{clipPath:'none'});
     setupScroll();
   } else {
     lenis.stop();
