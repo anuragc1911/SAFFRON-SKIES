@@ -377,6 +377,19 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .f-bot img{width:58px}
 .f-legal{max-width:80ch;line-height:1.55}
 
+/* WHATSAPP */
+.wa{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 7px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px rgba(60,25,8,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .4s var(--ease),opacity .4s,visibility .4s,box-shadow .3s}
+.wa:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 14px 34px rgba(60,25,8,.24)}
+.wa-ic{position:relative;width:40px;height:40px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;flex:none}
+.wa-ic svg{width:23px;height:23px}
+.wa-ic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2.6s ease-out 3}
+@keyframes waPulse{to{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+body.intro .wa,.lb.on ~ .wa{opacity:0;visibility:hidden;transform:translateY(16px)}
+.btn .wa-mini{width:16px;height:16px}
+@media (max-width:760px){.wa{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:0;width:58px;height:58px;justify-content:center;background:#25d366;box-shadow:0 10px 26px rgba(20,90,45,.32)}.wa-t{display:none}.wa-ic{background:none}.wa-ic svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.wa-ic::after{animation:none}}
+@media (max-width:760px){body.wa-hero .wa{opacity:0;visibility:hidden;transform:translateY(16px)}}
+
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(20,12,8,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .lb.on{opacity:1;visibility:visible}
@@ -905,6 +918,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       <p class="reveal">Walk the model villa, stand on a terrace at golden hour and meet the team. Visits by appointment, all week.</p>
       <div class="cta-btns reveal">
         <a class="btn" href="tel:+918884471111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>+91 888 447 1111</a>
+        <a class="btn" href="https://wa.me/919035454292?text=Hi%2C%20I%27m%20interested%20in%20GRC%20Saffron%20Skies.%20Please%20share%20details." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" class="wa-mini" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.59 4.43 1.71 6.36L3.2 28.8l6.92-1.8a12.74 12.74 0 0 0 5.92 1.48h.01c7.03 0 12.74-5.69 12.74-12.7 0-3.4-1.33-6.59-3.73-8.99A12.66 12.66 0 0 0 16.04 3Zm0 23.3h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.1 1.07 1.1-3.99-.26-.41a10.5 10.5 0 0 1-1.62-5.58c0-5.83 4.76-10.57 10.6-10.57a10.53 10.53 0 0 1 10.59 10.58c0 5.83-4.75 10.6-10.5 10.6Zm5.8-7.92c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.87-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>WhatsApp us</a>
         <a class="btn ghost" href="mailto:sales@grcinfra.com?subject=Saffron%20Skies%20site%20visit">sales@grcinfra.com</a>
       </div>
     </div>
@@ -919,7 +933,7 @@ body.intro #app{transform:scale(.9);border-radius:28px}
       </div>
       <div class="f-col"><h4>Site</h4><address>GRC Saffron Skies<br>Near Art of Living, off Kanakapura Main Road<br>South Bengaluru 560099</address></div>
       <div class="f-col"><h4>Sales office</h4><address>19-27, 5th Main Road, 6th Block<br>Jayanagar, Bengaluru 560041</address></div>
-      <div class="f-col"><h4>Talk to us</h4><a href="tel:+918884471111">+91 888 447 1111</a><a href="tel:+917090326326">+91 7090 326 326</a><a href="mailto:sales@grcinfra.com">sales@grcinfra.com</a><a href="https://www.grcinfra.com/projects/saffronskies/" target="_blank" rel="noopener">grcinfra.com</a></div>
+      <div class="f-col"><h4>Talk to us</h4><a href="tel:+918884471111">+91 888 447 1111</a><a href="tel:+917090326326">+91 7090 326 326</a><a href="https://wa.me/919035454292?text=Hi%2C%20I%27m%20interested%20in%20GRC%20Saffron%20Skies.%20Please%20share%20details." target="_blank" rel="noopener">WhatsApp +91 90354 54292</a><a href="mailto:sales@grcinfra.com">sales@grcinfra.com</a><a href="https://www.grcinfra.com/projects/saffronskies/" target="_blank" rel="noopener">grcinfra.com</a></div>
     </div>
     <div class="f-bot">
       <div class="f-legal">RERA No. PRM/KA/RERA/1251/310/PR/220623/006016 · BDA approved · Exterior photographs and film were taken on site and colour graded; some skies are enhanced. Interiors show the furnished model villa; furniture and decor are for display. Images marked as artist’s impressions are for representation only. Specifications and areas are indicative and subject to change.<br>© 2026 GRC Group Builders &amp; Developers</div>
@@ -937,6 +951,9 @@ body.intro #app{transform:scale(.9);border-radius:28px}
   <button class="lb-p" id="lbP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="lb-n" id="lbN" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
+
+<a class="wa" href="https://wa.me/919035454292?text=Hi%2C%20I%27m%20interested%20in%20GRC%20Saffron%20Skies.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp, +91 90354 54292"><span class="wa-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.59 4.43 1.71 6.36L3.2 28.8l6.92-1.8a12.74 12.74 0 0 0 5.92 1.48h.01c7.03 0 12.74-5.69 12.74-12.7 0-3.4-1.33-6.59-3.73-8.99A12.66 12.66 0 0 0 16.04 3Zm0 23.3h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.1 1.07 1.1-3.99-.26-.41a10.5 10.5 0 0 1-1.62-5.58c0-5.83 4.76-10.57 10.6-10.57a10.53 10.53 0 0 1 10.59 10.58c0 5.83-4.75 10.6-10.5 10.6Zm5.8-7.92c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.87-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg></span><span class="wa-t">Chat on WhatsApp</span></a>
+<script>(function(){var c=document.querySelector('.hero-ctas');if(!c||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.body.classList.toggle('wa-hero',e[0].isIntersecting)}).observe(c)})();</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
